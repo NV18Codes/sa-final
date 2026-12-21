@@ -211,52 +211,54 @@
                 <div class="col-lg-6 mb-n5 wow fadeIn" data-wow-delay="0.7s">
                     <div class="bg-white p-5">
                         <h3 class="text-uppercase mb-4">Online Appointment</h3>
-                        <div class="row g-3">
-                            <div class="col-sm-6">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control border-0 bg-light" id="name"
-                                        placeholder="Your Name">
-                                    <label for="name">Your Name</label>
+                        <form id="whatsappAppointmentForm">
+                            <div class="row g-3">
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="text" class="form-control border-0 bg-light" id="name"
+                                            placeholder="Your Name" required>
+                                        <label for="name">Your Name</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="email" class="form-control border-0 bg-light" id="mail"
+                                            placeholder="Your Email" required>
+                                        <label for="mail">Your Email</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <input type="tel" class="form-control border-0 bg-light" id="mobile"
+                                            placeholder="Your Mobile" required>
+                                        <label for="mobile">Your Mobile</label>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="form-floating">
+                                        <select class="form-select border-0 bg-light" id="service">
+                                            <option value="Mechanical" selected>Mechanical</option>
+                                            <option value="Electrical">Electrical</option>
+                                            <option value="Plumbing">Plumbing</option>
+                                            <option value="Fire Safety">Fire Safety</option>
+                                            <option value="Other Services">Other Services</option>
+                                        </select>
+                                        <label for="service">Choose A Service</label>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <div class="form-floating">
+                                        <textarea class="form-control border-0 bg-light" placeholder="Leave a message here"
+                                            id="message" style="height: 130px"></textarea>
+                                        <label for="message">Message</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 text-center">
+                                    <button class="btn btn-primary w-100 py-3" type="submit"
+                                        style="border: 2px white solid !important;">Submit Now</button>
                                 </div>
                             </div>
-                            <div class="col-sm-6">
-                                <div class="form-floating">
-                                    <input type="email" class="form-control border-0 bg-light" id="mail"
-                                        placeholder="Your Email">
-                                    <label for="mail">Your Email</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="form-floating">
-                                    <input type="text" class="form-control border-0 bg-light" id="mobile"
-                                        placeholder="Your Mobile">
-                                    <label for="mobile">Your Mobile</label>
-                                </div>
-                            </div>
-                            <div class="col-sm-6">
-                                <div class="form-floating">
-                                    <select class="form-select border-0 bg-light" id="service">
-                                        <option selected>Mechanical</option>
-                                        <option value="">Electrical</option>
-                                        <option value="">Plumbing</option>
-                                        <option value="">Fire Safety</option>
-                                        <option value="">Other Services</option>
-                                    </select>
-                                    <label for="service">Choose A Service</label>
-                                </div>
-                            </div>
-                            <div class="col-12">
-                                <div class="form-floating">
-                                    <textarea class="form-control border-0 bg-light" placeholder="Leave a message here"
-                                        id="message" style="height: 130px"></textarea>
-                                    <label for="message">Message</label>
-                                </div>
-                            </div>
-                            <div class="col-12 text-center">
-                                <button class="btn btn-primary w-100 py-3" type="submit"
-                                    style="border: 2px white solid !important;">Submit Now</button>
-                            </div>
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -399,6 +401,41 @@
 
     <!-- Template Javascript -->
     <script src="js/main.js"></script>
+
+    <!-- WhatsApp Form Redirect Script -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const form = document.getElementById("whatsappAppointmentForm");
+            if (form) {
+                form.addEventListener("submit", function (e) {
+                    e.preventDefault();
+
+                    const name = form.querySelector("#name").value.trim();
+                    const email = form.querySelector("#mail").value.trim();
+                    const mobile = form.querySelector("#mobile").value.trim();
+                    const serviceSelect = form.querySelector("#service");
+                    const service = serviceSelect.options[serviceSelect.selectedIndex].text;
+                    const message = form.querySelector("#message").value.trim();
+
+                    let waText = "Hello SA Electricals, I would like to book an Online Appointment.\n\n"
+                        + "*Name:* " + name + "\n"
+                        + "*Email:* " + email + "\n"
+                        + "*Mobile:* " + mobile + "\n"
+                        + "*Service:* " + service;
+
+                    if (message) {
+                        waText += "\n*Message:* " + message;
+                    }
+
+                    const waUrl = "https://wa.me/919008311119?text=" + encodeURIComponent(waText);
+                    const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+                    if (!win) {
+                        window.location.href = waUrl;
+                    }
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>

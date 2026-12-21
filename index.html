@@ -237,242 +237,116 @@
         </div>
     </div>
     <!-- Navbar End -->
-    <!-- Appointment Modal Popup -->
-    <div id="appointmentModal" class="modal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title">Get a Professional Quote</h2>
-                <span class="close-btn" id="closeModalBtn">&times;</span>
-            </div>
-            <form id="appointmentForm" action="https://formsubmit.co/your-email@example.com" method="POST">
-                <!-- Hidden Inputs for FormSubmit.co -->
-                <input type="hidden" name="_captcha" value="false">
-                <input type="hidden" name="_next" value="https://yourwebsite.com/thank-you.html">
 
-                <!-- Form Fields -->
-                <div class="form-group">
-                    <label for="fullName">Full Name</label>
-                    <input id="fullName" type="text" name="Full Name" placeholder="Your Full Name" required>
-                </div>
-                <div class="form-group">
-                    <label for="email">Email Address</label>
-                    <input id="email" type="email" name="Email" placeholder="Your Email Address" required>
-                </div>
-                <div class="form-group">
-                    <label for="phone">10-Digit Mobile Number</label>
-                    <input id="phone" type="tel" name="Phone" placeholder="e.g., 9876543210" required
-                        pattern="[6-9][0-9]{9}" maxlength="10"
-                        title="Please enter a valid 10-digit Indian mobile number">
-                </div>
-                <div class="form-group">
-                    <label for="service">Service of Interest</label>
-                    <select id="service" name="Service" required>
-                        <option value="" disabled selected>Select a service</option>
-                        <option value="Mechanical">Mechanical</option>
-                        <option value="Electrical">Electrical</option>
-                        <option value="Plumbing">Plumbing</option>
-                        <option value="Fire Safety">Fire Safety</option>
-                    </select>
-                </div>
-                <div class="form-group">
-                    <label for="message">Message <span class="optional">(Optional)</span></label>
-                    <textarea id="message" name="Message" placeholder="Tell us about your project..."
-                        rows="2"></textarea>
-                </div>
-                <button type="submit" class="submit-btn">Submit Request</button>
-            </form>
-        </div>
-    </div>
+    <!-- WhatsApp Direct Redirect Button Start -->
+    <a href="https://wa.me/919008311119" target="_blank" rel="noopener noreferrer"
+        class="sa-wa-float" aria-label="Chat with SA Electricals on WhatsApp">
+        <span class="sa-wa-icon">
+            <i class="fab fa-whatsapp"></i>
+        </span>
+        <span class="sa-wa-label">
+            <span class="sa-wa-title">Chat on WhatsApp</span>
+            <span class="sa-wa-sub">Online Now</span>
+        </span>
+    </a>
 
-    <!-- CSS Styling -->
     <style>
-        /* Import a professional, modern font */
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
-
-        body {
+        .sa-wa-float {
+            position: fixed;
+            bottom: 24px;
+            left: 24px;
+            z-index: 9999;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #25d366, #128c7e);
+            color: #ffffff !important;
+            text-decoration: none !important;
+            padding: 10px 20px 10px 12px;
+            border-radius: 50px;
+            box-shadow: 0 8px 24px rgba(18, 140, 126, 0.35);
             font-family: 'Poppins', sans-serif;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 9999;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(44, 62, 80, 0.7);
-            /* Dark, desaturated overlay */
+        .sa-wa-float:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(18, 140, 126, 0.48);
+            color: #ffffff !important;
+        }
+
+        .sa-wa-icon {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 10px;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            font-size: 1.55rem;
+            flex-shrink: 0;
         }
 
-        .modal-content {
-            background-color: #ffffff;
-            margin: auto;
-            padding: 25px 30px;
-            border-radius: 12px;
-            /* Softer radius */
-            width: 100%;
-            max-width: 380px;
-            /* Compact size */
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-            position: relative;
-            animation: slideIn 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
-        }
-
-        .modal-header {
-            text-align: center;
-            margin-bottom: 20px;
-            border-bottom: 1px solid #e0e6ed;
-            padding-bottom: 15px;
-        }
-
-        .modal-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            color: #2c3e50;
-            /* Dark charcoal text */
-        }
-
-        .close-btn {
+        .sa-wa-icon::after {
+            content: "";
             position: absolute;
-            top: 10px;
-            right: 15px;
-            font-size: 2.2rem;
-            font-weight: 300;
-            color: #95a5a6;
-            /* Light grey */
-            cursor: pointer;
-            line-height: 1;
-            transition: color 0.2s ease, transform 0.2s ease;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.65);
+            animation: saWaPulse 2s infinite;
         }
 
-        .close-btn:hover {
-            color: #2c3e50;
-            transform: rotate(90deg);
+        .sa-wa-label {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.2;
         }
 
-        .form-group {
-            margin-bottom: 15px;
+        .sa-wa-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
         }
 
-        .form-group label {
-            display: block;
-            margin-bottom: 6px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            color: #34495e;
-            /* Muted dark blue/grey */
-        }
-
-        .form-group .optional {
-            color: #7f8c8d;
-            /* Lighter grey for optional text */
+        .sa-wa-sub {
+            font-size: 0.72rem;
+            opacity: 0.9;
             font-weight: 400;
         }
 
-        .modal-content input,
-        .modal-content select,
-        .modal-content textarea {
-            width: 100%;
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid #dce4ec;
-            background-color: #f7f9fb;
-            /* Soft off-white background */
-            font-size: 0.95rem;
-            color: #2c3e50;
-            transition: all 0.2s ease-in-out;
-        }
-
-        .modal-content input::placeholder,
-        .modal-content textarea::placeholder {
-            color: #95a5a6;
-        }
-
-        .modal-content input:focus,
-        .modal-content select:focus,
-        .modal-content textarea:focus {
-            outline: none;
-            border-color: #1abc9c;
-            /* Teal focus color */
-            box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.15);
-            background-color: #fff;
-        }
-
-        .modal-content select {
-            appearance: none;
-            background-image: url('data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%237f8c8d"%3E%3Cpath d="M7 10l5 5 5-5H7z"/%3E%3C/svg%3E');
-            background-repeat: no-repeat;
-            background-position: right 14px center;
-            background-size: 20px;
-        }
-
-        .submit-btn {
-            background: linear-gradient(to right, #16a085, #1abc9c);
-            /* Teal gradient */
-            color: white;
-            width: 100%;
-            padding: 12px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            margin-top: 10px;
-            box-shadow: 0 4px 15px rgba(22, 160, 133, 0.2);
-            transition: all 0.2s ease-in-out;
-        }
-
-        .submit-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(22, 160, 133, 0.3);
-        }
-
-        @keyframes slideIn {
-            from {
+        @keyframes saWaPulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(1.45);
                 opacity: 0;
-                transform: translateY(-30px);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .sa-wa-float {
+                bottom: 18px;
+                left: 18px;
+                padding: 8px;
+                border-radius: 50%;
             }
 
-            to {
-                opacity: 1;
-                transform: translateY(0);
+            .sa-wa-label {
+                display: none;
+            }
+
+            .sa-wa-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 1.7rem;
             }
         }
     </style>
+    <!-- WhatsApp Direct Redirect Button End -->
 
-    <!-- JavaScript (Correct and Unchanged) -->
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            const modal = document.getElementById("appointmentModal");
-            const closeBtn = document.getElementById("closeModalBtn");
-
-            if (modal && closeBtn) {
-                // Show modal on page load
-                modal.style.display = "flex";
-
-                const closeModal = () => {
-                    modal.style.display = "none";
-                };
-
-                // Close modal when 'X' is clicked
-                closeBtn.addEventListener("click", closeModal);
-
-                // Close modal when clicking outside
-                window.addEventListener("click", (event) => {
-                    if (event.target === modal) {
-                        closeModal();
-                    }
-                });
-            }
-        });
-    </script>
-    <!-- end appointment pop up  -->
     <!-- Carousel Start -->
     <div class="container-fluid p-0 mb-6 wow fadeIn" data-wow-delay="0.1s">
         <div id="header-carousel" class="carousel slide" data-bs-ride="carousel">
